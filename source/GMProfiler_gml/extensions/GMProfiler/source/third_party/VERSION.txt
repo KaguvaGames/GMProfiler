@@ -1,0 +1,6 @@
+Tracy Profiler 0.15.1 (2026-12-18), client part only, unmodified
+https://github.com/wolfpld/tracy/archive/refs/tags/v0.15.1.tar.gz
+sha256 a76f40ad734dcbf1f0fcb9b010b20be7aa61799ccd1f0cfd9204d741055625a4
+Licence: BSD 3-clause (tracy/LICENSE). The folder public/ without the headers and sources that this extension does not use
+(libbacktrace, graphics APIs, Lua, ROCm).
+How it is set up: ../src/core/tracy_link.cpp. The names it would show to other libraries: gmprofiler_names.h (tools/make_names.py).

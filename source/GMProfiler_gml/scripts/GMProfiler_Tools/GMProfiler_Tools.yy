@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMProfiler_Tools",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMProfiler_Tools",
+  "parent":{"name":"GMProfiler","path":"folders/GMProfiler.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,0 +1,197 @@
+[gml_api]
+module GMProfiler;
+
+// GMProfiler: see where the time of a game goes. Zones, frames, plots and messages for the Tracy profiler, statistics for an
+// overlay in the game, and recordings.
+//
+// Every function here takes and returns only numbers and texts, so GameMaker calls it directly: a zone must cost as little as
+// possible. The functions with optional arguments, the overlay and the automatic zones are in the script GMProfiler_Tools.
+// In browsers GMProfiler.js has the same functions (tools/web/profiler.js).
+
+[global, bind = typed_gml]
+enum ProfilerError : int32
+{
+    Ok = 0,
+    ReleaseBuild = -1,    // a finished game opens no port, unless profiler_start is told to
+    NoPort = -2,          // the port is taken, or the system does not allow one
+    InvalidArgument = -3,
+    NothingRecorded = -4,
+    FileError = -5,
+    NotOnThisPlatform = -6
+}
+
+// profiler_plot_style: how the viewer writes the numbers
+[global, bind = typed_gml]
+enum ProfilerPlot : int32
+{
+    Number = 0,
+    Memory = 1,           // bytes
+    Percent = 2
+}
+
+[global, bind = typed_gml]
+enum ProfilerSeverity : int32
+{
+    Trace = 0,
+    Debug = 1,
+    Info = 2,
+    Warning = 3,
+    Error = 4,
+    Fatal = 5
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Zones
+// ---------------------------------------------------------------------------------------------------------------------
+
+// Starts a zone. Returns its handle, for profiler_end_at
+[global, bind = typed_gml]
+function profiler_begin(name : string) : real;
+
+// Starts a zone with the name of a function and its place in the code: profiler_begin_at(_GMFUNCTION_, _GMFILE_, _GMLINE_)
+[global, bind = typed_gml]
+function profiler_begin_at(function_name : string, file : string, line : real) : real;
+
+// Ends the zone that was started last. False when none is open
+[global, bind = typed_gml]
+function profiler_end() : bool;
+
+// Ends this zone and every zone that is still open inside it
+[global, bind = typed_gml]
+function profiler_end_at(zone : real) : bool;
+
+// Adds a text, a number or a colour to the open zone. False when no zone is open or nobody looks
+[global, bind = typed_gml]
+function profiler_text(text : string) : bool;
+[global, bind = typed_gml]
+function profiler_value(value : real) : bool;
+[global, bind = typed_gml]
+function profiler_colour(colour : real) : bool;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Frames, plots, messages
+// ---------------------------------------------------------------------------------------------------------------------
+
+// A frame ends here and the next one starts. Closes the zones that are still open. profiler_auto calls it for you
+[global, bind = typed_gml]
+function profiler_frame() : unit;
+
+// A frame of something else that repeats, with a name of its own: a step of the physics, a packet of the network
+[global, bind = typed_gml]
+function profiler_frame_named(name : string) : bool;
+
+// A point of a graph over time
+[global, bind = typed_gml]
+function profiler_plot(name : string, value : real) : bool;
+
+// A fact about the game that every capture shows: its version, the graphics card
+[global, bind = typed_gml]
+function profiler_info(text : string) : unit;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// State
+// ---------------------------------------------------------------------------------------------------------------------
+
+// Closes the port. The end of the game does it too
+[global, bind = typed_gml]
+function profiler_stop() : unit;
+
+// The port is open (in browsers: marks are being made)
+[global, bind = typed_gml]
+function profiler_is_running() : bool;
+
+// A viewer or tracy-capture is connected
+[global, bind = typed_gml]
+function profiler_is_connected() : bool;
+
+// Somebody looks: a viewer, the overlay or a recording. False = every call returns at once
+[global, bind = typed_gml]
+function profiler_is_active() : bool;
+
+// 0 when it is closed
+[global, bind = typed_gml]
+function profiler_get_port() : real;
+
+// Zones that are open now
+[global, bind = typed_gml]
+function profiler_get_depth() : real;
+
+// Bytes that the whole program uses, as the system counts them. In browsers only Chrome and Edge tell (0 in others)
+[global, bind = typed_gml]
+function profiler_get_memory() : real;
+
+// "GMProfiler 1.0.0"
+[global, bind = typed_gml]
+function profiler_get_version() : string;
+
+// Of Tracy: the viewer must have the same one. "0.15.1"
+[global, bind = typed_gml]
+function profiler_get_tracy_version() : string;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Statistics (the overlay switches them on)
+// ---------------------------------------------------------------------------------------------------------------------
+
+[global, bind = typed_gml]
+function profiler_stats_enable(enable : bool) : unit;
+[global, bind = typed_gml]
+function profiler_stats_enabled() : bool;
+
+// Milliseconds of this zone in the last frame, all its calls together. 0 when it did not run
+[global, bind = typed_gml]
+function profiler_get_zone_ms(name : string) : real;
+
+// Milliseconds of the last frame: from start to start, and without the zones that only wait
+[global, bind = typed_gml]
+function profiler_get_frame_ms() : real;
+[global, bind = typed_gml]
+function profiler_get_busy_ms() : real;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Recordings
+// ---------------------------------------------------------------------------------------------------------------------
+
+[global, bind = typed_gml]
+function profiler_record_stop() : unit;
+[global, bind = typed_gml]
+function profiler_record_clear() : unit;
+[global, bind = typed_gml]
+function profiler_is_recording() : bool;
+
+// Seconds that the recording holds now
+[global, bind = typed_gml]
+function profiler_record_length() : real;
+
+// ---------------------------------------------------------------------------------------------------------------------
+// For GMProfiler_Tools
+// ---------------------------------------------------------------------------------------------------------------------
+
+[global, bind = typed_gml]
+function __profiler_start(network : bool, port : real) : int32;
+[global, bind = typed_gml]
+function __profiler_define(name : string, colour : real, group : string, idle : bool) : bool;
+[global, bind = typed_gml]
+function __profiler_plot_style(name : string, kind : real, look : real, colour : real) : bool;
+[global, bind = typed_gml]
+function __profiler_message(text : string, colour : real, severity : real) : unit;
+[global, bind = typed_gml]
+function __profiler_zones(most : real) : string;
+[global, bind = typed_gml]
+function __profiler_spans(which : real) : string;
+[global, bind = typed_gml]
+function __profiler_problems() : string;
+[global, bind = typed_gml]
+function __profiler_record_start(seconds : real) : bool;
+[global, bind = typed_gml]
+function __profiler_record_build(title : string) : real;
+[global, bind = typed_gml]
+function __profiler_record_part(index : real) : string;
+// Browsers only: hands the recording to the player as a downloaded file
+[global, bind = typed_gml]
+function __profiler_download(file : string) : bool;
+[global, bind = typed_gml]
+function __profiler_image([type_hint = buffer] pixels : gmval, width : real, height : real, flip : bool) : bool;
+
+// Everything off and forgotten: for the self-test. Also runs by itself when the game ends
+[global, finish_fn, bind = typed_gml]
+function __profiler_reset() : unit;

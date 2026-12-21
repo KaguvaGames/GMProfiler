@@ -1,0 +1,59 @@
+{
+ "timeout": 260000,
+ "steps": [
+  {
+   "until": "Entering main loop",
+   "timeout": 120000
+  },
+  {
+   "eval": "window.pfSeen = {}; new PerformanceObserver(l => l.getEntries().forEach(e => { if (e.detail && e.detail.devtools && e.detail.devtools.trackGroup === 'GMProfiler') pfSeen[e.name] = (pfSeen[e.name] || 0) + 1; })).observe({ type: 'measure', buffered: true }); 'watching the marks'"
+  },
+  {
+   "until": "shot tests ",
+   "timeout": 90000
+  },
+  {
+   "wait": 300
+  },
+  {
+   "shot": "tests"
+  },
+  {
+   "until": "shot swarm ",
+   "timeout": 90000
+  },
+  {
+   "wait": 300
+  },
+  {
+   "shot": "swarm"
+  },
+  {
+   "until": "shot cost ",
+   "timeout": 90000
+  },
+  {
+   "wait": 300
+  },
+  {
+   "shot": "cost"
+  },
+  {
+   "until": "shot menu ",
+   "timeout": 90000
+  },
+  {
+   "wait": 300
+  },
+  {
+   "shot": "menu"
+  },
+  {
+   "until": "RESULT=",
+   "timeout": 60000
+  },
+  {
+   "eval": "'marks in the browser: ' + JSON.stringify(pfSeen)"
+  }
+ ]
+}
