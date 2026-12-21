@@ -100,6 +100,11 @@ Searched on 20 December 2026: YoYo Games publishes no extension like this, and n
 
 Other tools for GameMaker: [microtester](https://github.com/GameMakerDiscord/microtester) compares how fast two pieces of code are; some debug menus have a graph of the frame rate.
 
+## Support
+
+GMProfiler is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
+
 ## Licence
 
 Free for everything, also in games that you sell, when your credits say:
