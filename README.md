@@ -64,7 +64,7 @@ The machines did other work too, so take these as sizes, not as exact numbers: t
 
 - `PROFILER_ON false`: the compiler leaves the macros out. That is what a release build should use.
 - Most of the time is GameMaker calling a function of an extension. The C++ behind it needs 5 ns on the Mac when nobody looks, 200 ns with statistics and a recording.
-- **On iOS every call of an extension takes about 4 µs** in the simulator, whatever the function does. We haven't measured a real iPhone. Use few zones there: 100 of them take almost 1 ms.
+- **On iOS every call of an extension is slow**, whatever the function does: about 4 µs in the simulator, and on a real iPhone 13 a zone took 9,600 ns (`profiler_plot` 4,800). Use few zones there: 100 of them take about 1 ms.
 - On a computer, 1,000 zones in a frame are fine while you look for something. Don't put a zone around every bullet.
 
 ## Does it work?
@@ -77,15 +77,17 @@ The machines did other work too, so take these as sizes, not as exact numbers: t
 | Android 15 emulator (arm64), VM | 162 of 162 | yes, through `adb` |
 | iOS 27 simulator, VM | 162 of 162 | yes |
 | iOS 27 simulator, YYC | 162 of 162 | yes |
+| iPhone 13 (real phone), VM | 162 of 162 | not tried |
+| Pixel 9 (real phone, Android 17), VM | 162 of 162 | not tried |
 | HTML5 in Edge, without a window | 141 of 141 | not possible in browsers |
 
 The C++ alone has 370 checks more on macOS and Linux, on Linux also with address and undefined behaviour sanitizers. The browser version has 319 in Node. The demo was also built with every event in a zone (`tools/profiler_events.py`), and with `PROFILER_ON` `false`: then no port opens.
 
-"Tracy" means: while the game ran, Tracy's own `tracy-capture` connected to it and got every expected zone, plot and message.
+"Tracy" means: while the game ran, Tracy's own `tracy-capture` connected to it and got every expected zone, plot and message. On the real phones only the self-test ran, with no computer connected.
 
 ### Never tried
 
-- Real phones and tablets: only the Android emulator and the iOS simulator.
+- Tracy connected to a real phone: on the iPhone 13 and the Pixel 9 only the self-test ran. Tablets: none.
 - A connection over the network (`profiler_start(true)`): only the connection on the same device, and through `adb` to the emulator.
 - Firefox and Safari: only Edge without a window.
 - Android on 32-bit ARM (armeabi-v7a) and x86_64: the libraries are built, nobody ran them.
