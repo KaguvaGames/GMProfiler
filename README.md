@@ -31,6 +31,20 @@ One slow frame between normal ones, from a recording that the game saved by itse
 
 [The guide](docs/GUIDE.md) explains every function. [Notes for developers](docs/HANDOFF.md) say how it is built and tested.
 
+## When to use it
+
+**A good choice for:**
+
+- Finding out why one frame was slow, part by part, and not only the average.
+- Finished games, which GameMaker's Debugger can't look into, and browsers, where show_debug_overlay doesn't work.
+- Saving the last seconds after a stutter and looking at them later in the free Tracy viewer.
+
+**Better with something else:**
+
+- Starting out and not knowing where the time goes: the Profiler in GameMaker's Debugger lists every function by itself.
+- Counting texture swaps and vertex batches: show_debug_overlay shows them, and this extension can't.
+- Hundreds of measured parts a frame on an iPhone: each one costs about 0.01 ms there, so mark only a few.
+
 ## Which tool for what?
 
 | | GameMaker's Debugger (Profiler tab) | `show_debug_overlay` | GMProfiler |
