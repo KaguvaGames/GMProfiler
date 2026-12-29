@@ -118,14 +118,14 @@ Other tools for GameMaker: [microtester](https://github.com/GameMakerDiscord/mic
 
 ## Support
 
-GMProfiler is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMProfiler is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
 
 ## Licence
 
 Free for everything, also in games that you sell, when your credits say:
 
-> Uses GMProfiler by Kaguva Games
+> Uses GMProfiler by Kaguva
 
 See [LICENSE](LICENSE). The native libraries contain Tracy's client (BSD 3-clause) with LZ4, concurrentqueue, SPSCQueue and rpmalloc: [LICENSE-THIRD-PARTY.txt](LICENSE-THIRD-PARTY.txt) has their licences, and goes with every game that contains them. A build with `PROFILER_ON false` still contains the library; remove the extension from the project if you want it out.
 
